@@ -35,38 +35,6 @@ Hệ thống quản trị và giao dịch Bất động sản toàn diện, đư
 
 ---
 
-## ⚙️ Hướng Dẫn Cài Đặt Và Chạy Dự Án (Run Locally)
-
-Để chạy dự án này trên máy tính của bạn, vui lòng thực hiện tuần tự 3 bước sau:
-
-### Bước 1: Khởi tạo Cơ Sở Dữ Liệu (SQL Server)
-1. Mở SQL Server Management Studio (SSMS).
-2. Tạo một Database mới (Khuyến nghị tên: `RealEstateDB`).
-3. Chạy lệnh theo thứ tự: `scheme.sql` -> Cập nhật các Scripts Stored Procedures -> *Nạp dữ liệu mẫu thực tế tại Hà Nội*.
-
-### Bước 2: Khởi động Server Backend (Java Spring Boot)
-1. Mở Terminal (Command Prompt / PowerShell) tại thư mục chứa code Backend.
-2. Đảm bảo cấu hình kết nối Database trong file `application.properties` (hoặc `.yml`) đã đúng `username` và `password` SQL của bạn.
-3. Chạy lệnh:
-   ```bash
-   .\mvnw.cmd spring-boot:run -DskipTests
-   ```
-4. Đợi đến khi Terminal thông báo `Started DemoApplication` ở cổng 8080.
-
-### Bước 3: Khởi động Giao diện Frontend (React)
-1. Mở một Terminal mới (chuyển hướng bằng `cd frontend`).
-2. Cài đặt các thư viện (chỉ cần chạy lần đầu):
-   ```bash
-   npm install
-   ```
-3. Khởi động máy chủ phát triển:
-   ```bash
-   npm run dev
-   ```
-4. Truy cập vào `http://localhost:5173` trên trình duyệt và bắt đầu trải nghiệm!
-
----
-
 ## 📜 Changelog
 
 * **v1.0:** Hoàn thiện Database (Mô hình Entity-Relationship) và API cơ bản.
