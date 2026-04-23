@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Sign Up</h2>
+    <input type="text" id="name" placeholder="Full Name"><br>
+    <input type="text" id="user" placeholder="Username"><br>
+    <input type="password" id="pass" placeholder="Password"><br>
+    <input type="email" id="email" placeholder="Email"><br>
+    <input type="text" id="phone" placeholder="Phone Number"><br>
+    <button onclick="sendData()">Sign Up</button>
+
+    <script>
+        async function sendData() {
+            const payload = {
+                name: document.getElementById('name').value,
+                username: document.getElementById('user').value,
+                password: document.getElementById('pass').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value
+            };
+
+            const res = await fetch('http://localhost:8080/api/signup', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            alert(await res.text());
+        }
+    </script>
+</body>
+</html>
